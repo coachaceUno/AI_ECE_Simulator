@@ -1,0 +1,46 @@
+{
+  "category": "est",
+  "name": "Electronics Systems & Technologies - Communications, Networking, etc.",
+  "questions": [
+    {
+      "question": "EST Problem 1: The basic block of a communication system that converts message signal to electrical form is the:",
+      "choices": ["Transmitter", "Receiver", "Transducer", "Channel"],
+      "answer": 2,
+      "topic": "Introduction to Communications Systems",
+      "difficulty": "Easy",
+      "tutor": "Transducer converts physical quantity to electrical signal."
+    },
+    {
+      "question": "EST Problem 2: The purpose of modulation is to:",
+      "choices": ["Reduce noise", "Increase bandwidth", "Shift baseband signal to higher frequency for efficient transmission", "Amplify signal"],
+      "answer": 2,
+      "topic": "Introduction to Communications Systems",
+      "difficulty": "Easy",
+      "tutor": "Modulation enables antenna radiation and multiplexing."
+    },
+    {
+      "question": "EST Problem 3: What is the Nyquist sampling rate for a 5 kHz signal?",
+      "choices": ["5 kHz", "10 kHz", "15 kHz", "20 kHz"],
+      "answer": 1,
+      "topic": "Signal Sampling",
+      "difficulty": "Moderate",
+      "tutor": "Nyquist rate = 2 × f_max = 10 kHz."
+    },
+    {
+      "question": "EST Problem 4: Which modulation is used in 5G networks?",
+      "choices": ["OFDM", "AM", "FM", "PWM"],
+      "answer": 0,
+      "topic": "Broadband Communications",
+      "difficulty": "Difficult",
+      "tutor": "5G uses OFDM (Orthogonal Frequency Division Multiplexing) for efficient spectrum usage."
+    },
+    {
+      "question": "EST Problem 5: The frequency range of microwave signals is approximately:",
+      "choices": ["300 MHz to 300 GHz", "30 Hz to 300 Hz", "3 kHz to 300 kHz", "30 GHz to 300 THz"],
+      "answer": 0,
+      "topic": "Microwave Engineering",
+      "difficulty": "Moderate",
+      "tutor": "Microwaves typically range from 300 MHz to 300 GHz."
+    }
+  ]
+}

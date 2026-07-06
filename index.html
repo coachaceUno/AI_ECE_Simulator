@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>ECELE Exam Simulator · AI-Powered</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1>📘 ECELE Exam Simulator</h1>
+        <span class="subtitle">AI-Powered Engineering Board Prep</span>
+      </div>
+      <span class="badge">🇵🇭 ECELE</span>
+    </header>
+
+    <!-- Dashboard (default view) -->
+    <div id="dashboardView">
+      <div class="dashboard-header">
+        <h2>📊 Study Progress &amp; Assessment</h2>
+        <button class="btn btn-danger" id="resetDataBtn">🗑️ Reset Data</button>
+      </div>
+
+      <!-- Overall Rating -->
+      <div class="rating-card" id="ratingCard">
+        <div class="rating-label">PREPARATION RATING</div>
+        <div class="rating-value" id="ratingValue">DIAGNOSTIC PENDING</div>
+      </div>
+
+      <!-- Category progress circles -->
+      <div class="category-progress" id="categoryProgress">
+        <div class="progress-circle" data-cat="0">
+          <svg viewBox="0 0 36 36">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="circle-fill" id="circle-0" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <text x="18" y="20.35" class="circle-text" id="text-0">0%</text>
+          </svg>
+          <div class="circle-label">Mathematics</div>
+          <div class="circle-weight">20%</div>
+        </div>
+        <!-- Repeat for each category -->
+        <div class="progress-circle" data-cat="1">
+          <svg viewBox="0 0 36 36">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="circle-fill" id="circle-1" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <text x="18" y="20.35" class="circle-text" id="text-1">0%</text>
+          </svg>
+          <div class="circle-label">GEAS</div>
+          <div class="circle-weight">20%</div>
+        </div>
+        <div class="progress-circle" data-cat="2">
+          <svg viewBox="0 0 36 36">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="circle-fill" id="circle-2" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <text x="18" y="20.35" class="circle-text" id="text-2">0%</text>
+          </svg>
+          <div class="circle-label">Electronics</div>
+          <div class="circle-weight">30%</div>
+        </div>
+        <div class="progress-circle" data-cat="3">
+          <svg viewBox="0 0 36 36">
+            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="circle-fill" id="circle-3" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <text x="18" y="20.35" class="circle-text" id="text-3">0%</text>
+          </svg>
+          <div class="circle-label">EST</div>
+          <div class="circle-weight">30%</div>
+        </div>
+      </div>
+
+      <!-- Focused Study Recommendations -->
+      <div class="recommendations" id="recommendations">
+        <h3>⚠️ Focused Study Recommendations</h3>
+        <div id="recommendationContent">
+          <p class="placeholder">Complete at least one quiz to generate targeted ECE study paths.</p>
+        </div>
+        <button class="btn btn-primary" id="generateGuideBtn">✨ Generate AI Dynamic Study Guide</button>
+      </div>
+    </div>
+
+    <!-- Quiz View (hidden by default) -->
+    <div id="quizView" style="display:none;">
+      <div class="quiz-header">
+        <button class="btn btn-outline" id="backToDashboardBtn">← Dashboard</button>
+        <span class="quiz-category" id="quizCategory">Category</span>
+      </div>
+
+      <div class="stats" id="stats">
+        <div class="stat-item">
+          <div class="value" id="totalQ">0/0</div>
+          <div class="label">📝 Questions</div>
+        </div>
+        <div class="stat-item">
+          <div class="value" id="correctQ">0</div>
+          <div class="label">✅ Correct</div>
+        </div>
+        <div class="stat-item">
+          <div class="value" id="accuracy">0%</div>
+          <div class="label">🎯 Accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="value" id="avgTime">0s</div>
+          <div class="label">⏱️ Avg Time</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">Progress: 0/0</div>
+
+      <div class="quiz-area">
+        <div class="question-header">
+          <span>❓ Question <span id="qIndex">1</span>/<span id="totalQNum">0</span></span>
+          <div class="timer">⏱️ <span id="timerDisplay">00:00</span></div>
+        </div>
+
+        <div class="question-text" id="questionText">Loading...</div>
+
+        <div class="options" id="options"></div>
+
+        <!-- Feedback after answering -->
+        <div id="feedbackArea" style="display:none;">
+          <div class="feedback-badge" id="feedbackBadge"></div>
+          <div class="explanation" id="explanation">
+            <div class="ai-label">🤖 AI Explanation:</div>
+            <div id="explanationText"></div>
+          </div>
+          <div class="board-tip" id="boardTip" style="display:none;">
+            <div class="tip-label">💡 Board Tip:</div>
+            <div id="tipText"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-outline" id="resetBtn">🔄 Restart</button>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-outline" id="prevBtn" disabled>← Prev</button>
+            <button class="btn btn-primary" id="nextBtn">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary Modal (same as before) -->
+    <div class="modal-overlay" id="summaryModal">
+      <div class="modal-content">
+        <h2>🎉 Quiz Complete!</h2>
+        <div id="summaryStats"></div>
+        <div id="summaryMessage" class="summary-message"></div>
+        <div class="modal-actions">
+          <button class="btn btn-outline" id="reviewBtn">📖 Review Answers</button>
+          <button class="btn btn-primary" id="modalRestartBtn">🔄 Restart</button>
+        </div>
+        <button class="btn btn-close" id="modalCloseBtn">✕</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

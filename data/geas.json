@@ -1,0 +1,46 @@
+{
+  "category": "geas",
+  "name": "General Engineering & Applied Sciences - Physics, Chemistry, Mechanics, etc.",
+  "questions": [
+    {
+      "question": "GEAS Problem 1: What is the SI unit of force?",
+      "choices": ["Newton", "Joule", "Watt", "Pascal"],
+      "answer": 0,
+      "topic": "Physics",
+      "difficulty": "Easy",
+      "tutor": "The Newton (N) is the SI unit of force, defined as kg·m/s²."
+    },
+    {
+      "question": "GEAS Problem 2: What is the first law of thermodynamics?",
+      "choices": ["Energy cannot be created or destroyed", "Entropy always increases", "Pressure is constant", "Volume is constant"],
+      "answer": 0,
+      "topic": "Thermodynamics",
+      "difficulty": "Moderate",
+      "tutor": "First law: energy conservation; it can be transformed from one form to another."
+    },
+    {
+      "question": "GEAS Problem 3: What is the specific gravity of water?",
+      "choices": ["1", "0.5", "2", "1.5"],
+      "answer": 0,
+      "topic": "Fluid Mechanics",
+      "difficulty": "Easy",
+      "tutor": "Specific gravity of water is 1 (by definition) at 4°C."
+    },
+    {
+      "question": "GEAS Problem 4: Which law states that pressure applied to a confined fluid is transmitted equally in all directions?",
+      "choices": ["Pascal's principle", "Bernoulli's principle", "Archimedes' principle", "Newton's law"],
+      "answer": 0,
+      "topic": "Fluid Mechanics",
+      "difficulty": "Easy",
+      "tutor": "Pascal's principle is the basis for hydraulic systems."
+    },
+    {
+      "question": "GEAS Problem 5: What is the pH of a neutral solution?",
+      "choices": ["7", "0", "14", "1"],
+      "answer": 0,
+      "topic": "Chemistry",
+      "difficulty": "Easy",
+      "tutor": "pH 7 is neutral; below 7 is acidic, above 7 is basic."
+    }
+  ]
+}

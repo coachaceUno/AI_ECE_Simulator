@@ -1,0 +1,46 @@
+{
+  "category": "electronics",
+  "name": "Electronics Engineering - BJT, FET, Op-Amps, Digital, etc.",
+  "questions": [
+    {
+      "question": "Electronics Problem 1: What is the voltage gain of an ideal op-amp in open-loop?",
+      "choices": ["Infinite", "Zero", "1", "-1"],
+      "answer": 0,
+      "topic": "Operational Amplifiers",
+      "difficulty": "Easy",
+      "tutor": "An ideal op-amp has infinite open-loop gain, which is the basis for feedback applications."
+    },
+    {
+      "question": "Electronics Problem 2: Which BJT configuration provides 180° phase shift?",
+      "choices": ["Common Emitter", "Common Base", "Common Collector", "Darlington"],
+      "answer": 0,
+      "topic": "BJT Amplifiers",
+      "difficulty": "Moderate",
+      "tutor": "Common Emitter inverts the signal (180° phase shift)."
+    },
+    {
+      "question": "Electronics Problem 3: The logic gate that outputs 1 only when all inputs are 1 is:",
+      "choices": ["AND", "OR", "NAND", "NOR"],
+      "answer": 0,
+      "topic": "Digital Logic",
+      "difficulty": "Easy",
+      "tutor": "AND gate outputs 1 only if all inputs are 1."
+    },
+    {
+      "question": "Electronics Problem 4: What is the typical forward voltage drop of a silicon diode?",
+      "choices": ["0.7 V", "0.3 V", "1.2 V", "2.0 V"],
+      "answer": 0,
+      "topic": "Semiconductor Devices",
+      "difficulty": "Easy",
+      "tutor": "Silicon diodes have a forward voltage drop of about 0.7 V."
+    },
+    {
+      "question": "Electronics Problem 5: A 12-bit ADC has how many quantization levels?",
+      "choices": ["4096", "1024", "2048", "8192"],
+      "answer": 0,
+      "topic": "Data Converters",
+      "difficulty": "Moderate",
+      "tutor": "2^12 = 4096 levels."
+    }
+  ]
+}
